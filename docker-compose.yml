@@ -1,0 +1,31 @@
+services:
+  app:
+    build: .
+    environment:
+      NODE_ENV: development
+      RABBITMQ_URL: amqp://rabbitmq:5672
+      DATABASE_URL: mongodb://service:service@database:27017/service
+      MERCADO_PAGO_ACCESS_TOKEN: ${MERCADO_PAGO_ACCESS_TOKEN:-change-me}
+      MERCADO_PAGO_PUBLIC_KEY: ${MERCADO_PAGO_PUBLIC_KEY:-change-me}
+    ports:
+      - "3000:3000"
+    depends_on:
+      - database
+      - rabbitmq
+
+  database:
+    image: mongo:7
+    environment:
+      POSTGRES_DB: service
+      POSTGRES_USER: service
+      POSTGRES_PASSWORD: service
+      MONGO_INITDB_ROOT_USERNAME: service
+      MONGO_INITDB_ROOT_PASSWORD: service
+    ports:
+      - "27017:27017"
+
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    ports:
+      - "5672:5672"
+      - "15672:15672"

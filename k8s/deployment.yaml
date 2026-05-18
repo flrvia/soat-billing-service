@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: soat-billing-service
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: soat-billing-service
+  template:
+    metadata:
+      labels:
+        app: soat-billing-service
+    spec:
+      containers:
+        - name: app
+          image: ghcr.io/OWNER/
+          ports:
+            - containerPort: 3000
+          envFrom:
+            - configMapRef:
+                name: soat-billing-service-config
+            - secretRef:
+                name: soat-billing-service-secret
